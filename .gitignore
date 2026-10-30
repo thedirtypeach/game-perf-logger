@@ -1,0 +1,15 @@
+# Recorded data: machine names, process lists, hardware details
+sessions/
+profiles/
+test/
+STOP
+*.etl
+
+# Third-party tools: download separately (see README)
+tools/
+
+# Local machine notes
+dxdiag.txt
+stop-log.txt
+
+__pycache__/
