@@ -48,7 +48,7 @@ $Games = @('cs2.exe', 'Discovery.exe', 'Mordhau-Win64-Shipping.exe', 'Marvel-Win
 
 1. Double-click `Start Logging.cmd` and accept the UAC prompt.
 2. If HWiNFO opens: in the Sensors window click "Logging start" and save to the path the console shows (it is already on your clipboard).
-3. Play. Press **Page Up** whenever you feel a stutter or FPS drop; it beeps and records the time.
+3. Play. Press **|** (Shift + `\`) whenever you feel a stutter or FPS drop; it beeps and records the time.
 4. Quit the game, then press **Enter** in the console. (Or create an empty file named `STOP` in the repo folder.)
 
 Options (from PowerShell):
@@ -70,7 +70,7 @@ Each session lands in `sessions\<yyyyMMdd-HHmmss>\`:
 | `gpu.csv` | nvidia-smi, 1 s |
 | `system.csv` | typeperf counters, 1 s (counter list in `counters.txt`) |
 | `processes.csv` | Processes using >= 1% of a core or of the GPU 3D engine, 2 s |
-| `markers.csv` | Your Page Up presses |
+| `markers.csv` | Your `\|` presses |
 | `hwinfo.csv` | HWiNFO log, if you started it |
 | `presentmon-err.txt` | PresentMon warnings, incl. lost events |
 | `session.json` | Start time, logger PIDs, options |
@@ -98,7 +98,7 @@ Reading the result:
 
 - **GPU busy ~= frame time** -> GPU-bound. Lower GPU settings or resolution; a faster CPU will not help.
 - **CPU busy ~= frame time, GPU busy well below** -> CPU/engine-bound (often one game thread at 100% of a core). GPU settings will not help.
-- **Spikes line up with your Page Up marks** -> those are the stutters you feel; look at that second in `freeze_context.py`.
+- **Spikes line up with your `|` marks** -> those are the stutters you feel; look at that second in `freeze_context.py`.
 
 ## Profile the game's CPU (optional)
 

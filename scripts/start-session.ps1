@@ -95,7 +95,7 @@ if ($Skip -notcontains 'processes') {
     $children += Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$scripts\sample-processes.ps1`" -Dir `"$dir`" -StopFile `"$stopFile`""
 }
 
-# Page Up = "a stutter just happened" marker
+# | = "a stutter just happened" marker
 if ($Skip -notcontains 'markers') {
     $children += Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$scripts\marker-hotkey.ps1`" -Dir `"$dir`" -StopFile `"$stopFile`""
 }
@@ -117,7 +117,7 @@ if ($hwinfo) {
     Write-Host '          (If the warning about the ASUS EC sensor appears, choose "Do not monitor this sensor".)' -ForegroundColor Yellow
     Write-Host ''
 }
-Write-Host '  Now play. Press PAGE UP whenever you feel a stutter or FPS drop (you will hear a beep).'
+Write-Host '  Now play. Press | (Shift + \) whenever you feel a stutter or FPS drop (you will hear a beep).'
 Write-Host '  When finished, quit the game and press ENTER here.' -ForegroundColor Green
 Write-Host ''
 

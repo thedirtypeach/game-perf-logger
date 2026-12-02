@@ -1,5 +1,6 @@
-# Global hotkey (Page Up by default): each press writes a timestamp to markers.csv and beeps.
-param([string]$Dir, [string]$StopFile, [int]$Key = 0x21)
+# Global hotkey (| by default, i.e. Shift + VK_OEM_5, the US-layout backslash key): each press writes a
+# timestamp to markers.csv and beeps. While registered, the key combo is swallowed system-wide.
+param([string]$Dir, [string]$StopFile, [int]$Key = 0xDC, [int]$Mods = 0x0004)
 
 Add-Type @'
 using System;
@@ -15,7 +16,7 @@ public static class HotKey {
 $out = Join-Path $Dir 'markers.csv'
 if (-not (Test-Path $out)) { 'time' | Set-Content $out }
 $MOD_NOREPEAT = 0x4000; $WM_HOTKEY = 0x0312
-if (-not [HotKey]::RegisterHotKey([IntPtr]::Zero, 1, $MOD_NOREPEAT, $Key)) { exit 1 }
+if (-not [HotKey]::RegisterHotKey([IntPtr]::Zero, 1, $MOD_NOREPEAT -bor $Mods, $Key)) { exit 1 }
 
 $msg = New-Object HotKey+MSG
 while (-not (Test-Path $StopFile)) {
