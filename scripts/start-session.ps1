@@ -3,7 +3,7 @@
 # -Skip takes any of: presentmon, gpu, counters, processes, markers, hwinfo (to find a logger that causes stutter).
 # -Games takes extra game exe names to capture frames from, on top of the defaults below.
 param([string]$Root = (Split-Path $PSScriptRoot -Parent), [switch]$NoHwinfo, [string[]]$Skip = @(), [switch]$HighPriorityPresentMon, [string[]]$Games = @())
-$Games = @('cs2.exe', 'Discovery.exe', 'Mordhau-Win64-Shipping.exe', 'Marvel-Win64-Shipping.exe') +
+$Games = @('cs2.exe', 'Discovery.exe', 'Mordhau-Win64-Shipping.exe', 'Marvel-Win64-Shipping.exe', 'Wow.exe') +
          @($Games -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) | Select-Object -Unique
 $Skip = @($Skip -split ',' | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ })
 if ($NoHwinfo) { $Skip += 'hwinfo' }

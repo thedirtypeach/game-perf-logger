@@ -41,7 +41,7 @@ game-perf-logger\
 Tell it which games to capture. Edit the default list at the top of `scripts\start-session.ps1`, or pass `-Games` each time. Names are the game's exe as shown in Task Manager > Details.
 
 ```powershell
-$Games = @('cs2.exe', 'Discovery.exe', 'Mordhau-Win64-Shipping.exe', 'Marvel-Win64-Shipping.exe')
+$Games = @('cs2.exe', 'Discovery.exe', 'Mordhau-Win64-Shipping.exe', 'Marvel-Win64-Shipping.exe', 'Wow.exe')
 ```
 
 ## Record a session
